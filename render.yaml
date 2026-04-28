@@ -1,0 +1,26 @@
+# render.yaml — Render deployment configuration
+# Commit this file to your GitHub repo.
+# On render.com → New → Blueprint → connect your repo → Deploy.
+
+services:
+  - type: web
+    name: vnr-bunk-tracker
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: LOG_LEVEL
+        value: info
+      - key: RATE_LIMIT_WINDOW_MS
+        value: 900000
+      - key: RATE_LIMIT_MAX
+        value: 10
+      - key: PUPPETEER_SKIP_CHROMIUM_DOWNLOAD
+        value: false
+    autoDeploy: true
